@@ -1,3 +1,5 @@
+// used hashmap rather than linear search (in the next code)
+
 int j = 0;
 
 HashMap<Integer, Integer> hm = new HashMap<>();
