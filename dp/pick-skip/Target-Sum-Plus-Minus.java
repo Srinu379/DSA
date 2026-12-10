@@ -1,17 +1,14 @@
-class Solution {
-    public int findTargetSumWays(int[] arr, int target) {
-        return f(arr.length - 1, 0, target, arr);
+static int f(int n, int t, int s, int[] arr) {
+    if (n == -1) {
+        if (s == t) return 1;
+        return 0;
     }
 
-    static int f(int n, int sum, int target, int[] arr) {
-        if (n == -1) {
-            if (sum == target) return 1;
-            return 0;
-        }
+    int s1 = s + arr[n];
+    int l = f(n - 1, t, s1, arr);
 
-        int plus = f(n - 1, sum + arr[n], target, arr);
-        int minus = f(n - 1, sum - arr[n], target, arr);
+    int s2 = s - arr[n];
+    int r = f(n - 1, t, s2, arr);
 
-        return plus + minus;
-    }
+    return l + r;
 }
