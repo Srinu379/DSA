@@ -1,4 +1,5 @@
-// used hashmap rather than linear search (in the next code)
+// Using HashMap instead of linear search to find the index in inorder
+// Other version uses linear search
 
 int j = 0;
 
