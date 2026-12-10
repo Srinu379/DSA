@@ -10,6 +10,7 @@ class Solution {
 
         q.add(root);
 
+        // BFS correctly collects the deepest-level nodes.
         while (!q.isEmpty()) {
 
             int size = q.size();
@@ -29,6 +30,7 @@ class Solution {
             }
         }
 
+        // Repeated LCA calculations correctly find their common ancestor.
         Node ans = al.get(0);
 
         for (int i = 1; i < al.size(); i++) {
