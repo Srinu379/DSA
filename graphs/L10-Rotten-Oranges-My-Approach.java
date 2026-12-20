@@ -1,94 +1,73 @@
-import java.util.*;
+int count = 0;
+int flag = 0;
 
-public class L10_Rotten_Oranges_My_Approach {
+int bfs(int[][] arr) {
 
-    static class Pair {
-        int row;
-        int col;
+    for (int i = 0; i < arr.length; i++) {
 
-        Pair(int row, int col) {
-            this.row = row;
-            this.col = col;
+        for (int j = 0; j < arr[0].length; j++) {
+
+            if (arr[i][j] == 2) {
+                Q.add(new Pair(i, j));
+            }
         }
     }
 
-    static Queue<Pair> Q = new LinkedList<>();
+    while (!Q.isEmpty()) {
 
-    static int count = 0;
-    static int flag = 0;
-
-    static int bfs(int[][] arr) {
-
-        count = 0;
+        size = Q.size();
         flag = 0;
-        Q.clear();
 
-        for (int i = 0; i < arr.length; i++) {
+        for (int i = 0; i < size; i++) {
 
-            for (int j = 0; j < arr[0].length; j++) {
+            Pair pair = Q.poll();
 
-                if (arr[i][j] == 2) {
-                    Q.add(new Pair(i, j));
-                }
-            }
-        }
+            Row = pair.row;
+            Col = pair.col;
 
-        while (!Q.isEmpty()) {
+            for (int j = -1; j <= 1; j++) {
 
-            int size = Q.size();
-            flag = 0;
+                for (int k = -1; k <= 1; k++) {
 
-            for (int i = 0; i < size; i++) {
+                    if (Row + j >= 0 &&
+                        Row + j < arr.length &&
+                        Col + k >= 0 &&
+                        Col + k < arr[0].length &&
+                        ((j != 0 && k == 0) ||
+                         (j == 0 && k != 0))) {
 
-                Pair pair = Q.poll();
+                        if (arr[Row + j][Col + k] == 1) {
 
-                int Row = pair.row;
-                int Col = pair.col;
+                            flag = 1;
 
-                for (int j = -1; j <= 1; j++) {
+                            Q.add(new Pair(Row + j, Col + k));
 
-                    for (int k = -1; k <= 1; k++) {
-
-                        if (Row + j >= 0 &&
-                            Row + j < arr.length &&
-                            Col + k >= 0 &&
-                            Col + k < arr[0].length &&
-                            ((j != 0 && k == 0) ||
-                             (j == 0 && k != 0))) {
-
-                            if (arr[Row + j][Col + k] == 1) {
-
-                                flag = 1;
-
-                                Q.add(new Pair(Row + j, Col + k));
-
-                                arr[Row + j][Col + k] = 2;
-                            }
+                            arr[Row + j][Col + k] = 2;
                         }
                     }
                 }
             }
-
-            if (flag > 0)
-                count++;
         }
 
-        flag = 0;
+        if (flag > 0)
+            count++;
+    }
 
-        for (int i = 0; i < arr.length; i++) {
+    flag = 0;
 
-            for (int j = 0; j < arr[0].length; j++) {
+    for (int i = 0; i < arr.length; i++) {
 
-                if (arr[i][j] == 1) {
-                    flag = 1;
-                    break;
-                }
+        for (int j = 0; j < arr[0].length; j++) {
+
+            if (arr[i][j] == 1) {
+                flag = 1;
+                break;
             }
         }
-
-        if (flag == 1)
-            return -1;
-
-        return count;
     }
+
+    if (flag == 1)
+        return -1;
+
+    return count;
 }
