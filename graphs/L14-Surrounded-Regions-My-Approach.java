@@ -1,52 +1,72 @@
-int flag = 0;
+import java.util.*;
 
-void dfs(int row, int col, char[][] arr, int[][] vis) {
+class Solution {
 
-    vis[row][col] = 1;
-    arr[row][col] = 'X';
+    class Pair {
+        int row;
+        int col;
 
-    if (row == 0 || row == arr.length - 1 ||
-        col == 0 || col == arr[0].length - 1) {
-
-        flag = 1;
+        Pair(int row, int col) {
+            this.row = row;
+            this.col = col;
+        }
     }
 
-    for (int i = -1; i <= 1; i++) {
+    private int flag = 0;
+    private List<Pair> cells = new ArrayList<>();
 
-        for (int j = -1; j <= 1; j++) {
+    private void dfs(int row, int col, char[][] arr, boolean[][] vis) {
 
-            int nrow = row + i;
-            int ncol = col + j;
+        vis[row][col] = true;
+        cells.add(new Pair(row, col));
 
-            if (nrow >= 0 && nrow < arr.length &&
-                ncol >= 0 && ncol < arr[0].length &&
-                ((i != 0 && j == 0) || (i == 0 && j != 0)) &&
-                vis[nrow][ncol] == 0 &&
-                arr[nrow][ncol] == 'O') {
+        if (row == 0 || row == arr.length - 1 ||
+            col == 0 || col == arr[0].length - 1) {
+            flag = 1;
+        }
 
-                dfs(nrow, ncol, arr, vis);
+        for (int i = -1; i <= 1; i++) {
+            for (int j = -1; j <= 1; j++) {
+
+                int nrow = row + i;
+                int ncol = col + j;
+
+                if (nrow >= 0 && nrow < arr.length &&
+                    ncol >= 0 && ncol < arr[0].length &&
+                    ((i != 0 && j == 0) || (i == 0 && j != 0)) &&
+                    !vis[nrow][ncol] &&
+                    arr[nrow][ncol] == 'O') {
+
+                    dfs(nrow, ncol, arr, vis);
+                }
             }
         }
     }
 
-    if (flag == 1) {
-        arr[row][col] = 'O';
-    }
-}
+    public void solve(char[][] arr) {
 
-int n = arr.length;
-int m = arr[0].length;
+        int n = arr.length;
+        int m = arr[0].length;
 
-int[][] vis = new int[n][m];
+        boolean[][] vis = new boolean[n][m];
 
-for (int i = 0; i < n; i++) {
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < m; j++) {
 
-    for (int j = 0; j < m; j++) {
+                if (!vis[i][j] && arr[i][j] == 'O') {
 
-        if (vis[i][j] == 0 && arr[i][j] == 'O') {
+                    flag = 0;
+                    cells.clear();
 
-            flag = 0;
-            dfs(i, j, arr, vis);
+                    dfs(i, j, arr, vis);
+
+                    if (flag == 0) {
+                        for (Pair p : cells) {
+                            arr[p.row][p.col] = 'X';
+                        }
+                    }
+                }
+            }
         }
     }
 }
