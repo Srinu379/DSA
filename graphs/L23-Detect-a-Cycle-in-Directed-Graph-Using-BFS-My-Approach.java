@@ -17,19 +17,18 @@ class Solution {
 
         for (int i = 0; i < v; i++) {
             if (indegree[i] == 0) {
-                count--;
                 Q.add(i);
             }
         }
 
         while (!Q.isEmpty()) {
             int num = Q.poll();
+            count--;
 
             for (int n : al.get(num)) {
                 indegree[n] = indegree[n] - 1;
 
                 if (indegree[n] == 0) {
-                    count--;
                     Q.add(n);
                 }
             }
