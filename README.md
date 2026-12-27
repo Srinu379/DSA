@@ -9,10 +9,21 @@ I created this repository to preserve the problems I solve, the approaches I dev
 ```text
 DSA/
 ├── dp/
+├── graphs/
 └── trees/
 ```
 
 Problems are organized by topic and, where useful, grouped into subfolders so related concepts and problem patterns are easier to revisit.
+
+### Topics
+
+- [Dynamic Programming and Recursion](dp/): pick/skip, knapsack, backtracking, and grid-based problems.
+- [Graphs](graphs/): BFS and DFS, grid traversal, bipartite graphs, directed cycle detection, topological sorting (Kahn's algorithm), Course Schedule I and II, and Alien Dictionary.
+- [Trees](trees/): binary tree traversals, tree views, path problems, binary search trees, and serialization.
+
+### Approach comparison
+
+For [Find Eventual Safe States](graphs/L20-Find-Eventual-Safe-States-My-Approach.java), I have included both my initial solution and an [optimized DFS approach](graphs/L20-Find-Eventual-Safe-States-Optimized-Approach.java). Keeping alternative implementations helps me revisit the reasoning and understand how to improve an approach.
 
 ## What This Repository Contains
 
