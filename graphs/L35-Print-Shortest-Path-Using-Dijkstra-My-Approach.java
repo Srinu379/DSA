@@ -77,7 +77,8 @@ class Solution {
         }
 
         if (dis[dest] == Integer.MAX_VALUE) {
-            return Arrays.asList(-1);
+            ans.add(-1);
+            return ans;
         }
 
         int i = dest;
@@ -89,6 +90,8 @@ class Solution {
         }
 
         Collections.reverse(ans);
+
+        ans.add(0, dis[dest]);
 
         return ans;
     }
